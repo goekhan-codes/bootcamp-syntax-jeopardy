@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * CSS-Variablen mit den Markenfarben von Syntax Institut.
+ * Doppelt gepflegt zu Tailwind, damit sie z. B. in Inline-Styles
+ * (Team-Farben, Fortschrittsbalken, Konfetti) genutzt werden können.
+ */
+:root {
+  --brand-primary: #060f38;
+  --brand-medium: #263157;
+  --brand-accent: #fff250;
+  --brand-purple: #ad9afe;
+  --brand-purple-dark: #9178fd;
+  --brand-bg: #e9f1fa;
+  --brand-surface: #edeafc;
+  --brand-text: #131c44;
+  --brand-green: #00c758;
+
+  --team-red: #fb2c36;
+  --team-red-dark: #e40014;
+  --team-blue: #1885f9;
+  --team-blue-dark: #0b63c7;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-brand-bg text-brand-text font-sans antialiased;
+  /* Dezenter, animierter Farbverlauf-Hintergrund im Markenlook */
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba(173, 154, 254, 0.25), transparent 60%),
+    radial-gradient(1000px 500px at 100% 0%, rgba(255, 242, 80, 0.18), transparent 55%),
+    radial-gradient(900px 700px at 50% 120%, rgba(24, 133, 249, 0.12), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Für Projektion: große, gut lesbare Grundschrift */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* Animierter Verlauf-Text (Titel auf dem Startscreen) */
+  .text-gradient {
+    background: linear-gradient(90deg, #060f38, #9178fd, #1885f9, #060f38);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    @apply animate-gradient-move;
+  }
+  /* Glas-/Panel-Optik für Cards */
+  .panel {
+    @apply rounded-2xl border border-white/60 bg-white/80 shadow-card backdrop-blur;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Auswahlfarbe im Markenlook */
+::selection {
+  background: var(--brand-purple);
+  color: #fff;
+}

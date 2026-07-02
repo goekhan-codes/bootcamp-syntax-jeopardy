@@ -1,0 +1,626 @@
+import type { GameModule, Question } from "@/lib/types";
+
+/**
+ * ────────────────────────────────────────────────────────────────
+ *  INHALTE DES SPIELS
+ * ────────────────────────────────────────────────────────────────
+ *  Hier stehen alle Kategorien und Fragen. Du kannst sie gefahrlos
+ *  anpassen, ergänzen oder austauschen – das UI liest ausschließlich
+ *  aus diesen Arrays.
+ *
+ *  Regeln für neue Fragen:
+ *   - `id` muss eindeutig sein (Schema: "m<Modul>-<Punkte>").
+ *   - `moduleId` verweist auf den Index in MODULES (0..3).
+ *   - `points` steuert zugleich die Zeile im Spielbrett.
+ *   - type "mc"  → `options` + `correctIndex` angeben.
+ *     type "open" → nur `answer` (verdeckte Lösung) angeben.
+ * ────────────────────────────────────────────────────────────────
+ */
+
+/** Die 4 Kategorien (Spalten des Spielbretts). */
+export const MODULES: GameModule[] = [
+  {
+    id: 0,
+    title: "UX / UI Design",
+    subtitle: "Prozess · Heuristiken · Figma",
+    icon: "🎨",
+  },
+  {
+    id: 1,
+    title: "HTML · CSS · JS",
+    subtitle: "Semantik · Box-Modell · ES6",
+    icon: "🧩",
+  },
+  {
+    id: 2,
+    title: "React · TS · APIs",
+    subtitle: "Hooks · Tailwind · Firebase",
+    icon: "⚛️",
+  },
+  {
+    id: 3,
+    title: "Backend · SQL · Prisma",
+    subtitle: "Next.js · Unix · Datenbanken",
+    icon: "🗄️",
+  },
+];
+
+/** Die 10 Punktstufen (= 10 Zeilen pro Modul). */
+export const POINT_VALUES = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+
+/** Punktegrenze für den Sofort-Sieg. */
+export const WIN_SCORE = 7000;
+
+export const QUESTIONS: Question[] = [
+  // ══════════════════════════════ MODUL 0 · UX / UI DESIGN ══════════════════════════════
+  {
+    id: "m0-100",
+    moduleId: 0,
+    points: 100,
+    type: "mc",
+    prompt: "Wofür steht die Abkürzung „UX“?",
+    options: ["Universal Extension", "User Experience", "User Extension", "Unified Xperience"],
+    correctIndex: 1,
+    answer: "User Experience",
+    note: "UX = das gesamte Nutzungserlebnis – nicht nur die Optik (das wäre UI).",
+  },
+  {
+    id: "m0-200",
+    moduleId: 0,
+    points: 200,
+    type: "mc",
+    prompt: "Wozu dient ein „Wireframe“ in einer frühen Design-Phase?",
+    options: [
+      "Als finales Design inklusive Farben & Bildern",
+      "Zum Programmieren der fertigen Seite",
+      "Als schlichtes Grundgerüst für Layout & Struktur",
+      "Zum Anlegen der Datenbank",
+    ],
+    correctIndex: 2,
+    answer: "Als schlichtes Grundgerüst für Layout & Struktur",
+    note: "Wireframes sind bewusst grau/grob, damit man über Struktur statt über Farben diskutiert.",
+  },
+  {
+    id: "m0-300",
+    moduleId: 0,
+    points: 300,
+    type: "open",
+    prompt:
+      "Wie heißt die Disziplin, in der man Nutzer:innen befragt und beobachtet, um ihre Bedürfnisse zu verstehen?",
+    answer: "User Research (Nutzerforschung)",
+    note: "Umfasst Interviews, Beobachtung, Umfragen und Usability-Tests.",
+  },
+  {
+    id: "m0-400",
+    moduleId: 0,
+    points: 400,
+    type: "mc",
+    prompt:
+      "Formularfelder, die inhaltlich zusammengehören, sollen als eine Gruppe wahrgenommen werden. Welches Gestaltgesetz nutzt man dafür am ehesten?",
+    options: [
+      "Gesetz der Ähnlichkeit",
+      "Figur-Grund-Prinzip",
+      "Gesetz der Symmetrie",
+      "Gesetz der Nähe",
+    ],
+    correctIndex: 3,
+    answer: "Gesetz der Nähe",
+    note: "Nähe gruppiert stärker als Farbe oder Form – eng platzierte Elemente wirken zusammengehörig.",
+  },
+  {
+    id: "m0-500",
+    moduleId: 0,
+    points: 500,
+    type: "mc",
+    prompt:
+      "Eine App zeigt direkt nach dem Absenden einen Ladebalken mit Statusmeldung. Welche Nielsen-Heuristik erfüllt das vor allem?",
+    options: [
+      "Fehlervermeidung",
+      "Ästhetik & minimalistisches Design",
+      "Wiedererkennung statt Erinnerung",
+      "Sichtbarkeit des Systemstatus",
+    ],
+    correctIndex: 3,
+    answer: "Sichtbarkeit des Systemstatus",
+    note: "Das System hält die Nutzenden über den aktuellen Zustand auf dem Laufenden.",
+  },
+  {
+    id: "m0-600",
+    moduleId: 0,
+    points: 600,
+    type: "mc",
+    prompt: "Was sind „Komplementärfarben“ in der Farbtheorie?",
+    options: [
+      "Farben, die sich im Farbkreis gegenüberliegen",
+      "Farben, die im Farbkreis direkt nebeneinanderliegen",
+      "Verschiedene Helligkeitsstufen einer einzigen Farbe",
+      "Ausschließlich Grau-, Schwarz- und Weißtöne",
+    ],
+    correctIndex: 0,
+    answer: "Farben, die sich im Farbkreis gegenüberliegen",
+    note: "Gegenüberliegende Farben (z. B. Blau/Orange) erzeugen den stärksten Kontrast.",
+  },
+  {
+    id: "m0-700",
+    moduleId: 0,
+    points: 700,
+    type: "mc",
+    prompt: "Was beschreibt ein „Design System“ am treffendsten?",
+    options: [
+      "Eine wiederverwendbare Sammlung aus Komponenten, Regeln & Design-Tokens",
+      "Ein einzelnes Mockup einer bestimmten Seite",
+      "Das Betriebssystem der Designer:innen",
+      "Ein Tool zum Zeichnen von Icons",
+    ],
+    correctIndex: 0,
+    answer: "Eine wiederverwendbare Sammlung aus Komponenten, Regeln & Design-Tokens",
+    note: "Es sorgt für Konsistenz über viele Screens und Teams hinweg.",
+  },
+  {
+    id: "m0-800",
+    moduleId: 0,
+    points: 800,
+    type: "open",
+    prompt:
+      "Welches Mindest-Kontrastverhältnis verlangt die WCAG (Level AA) für normalen Fließtext?",
+    answer: "4,5:1",
+    note: "Für großen Text (ab ca. 18pt bzw. 24px) genügt bereits 3:1.",
+  },
+  {
+    id: "m0-900",
+    moduleId: 0,
+    points: 900,
+    type: "mc",
+    prompt: "Was ist in Figma der Unterschied zwischen einer „Component“ und einer „Instance“?",
+    options: [
+      "Eine Instance ist eine Kopie, die Änderungen der Haupt-Component erbt",
+      "Instances rendern schneller als Components",
+      "Components können keine Varianten besitzen",
+      "Es gibt keinen funktionalen Unterschied",
+    ],
+    correctIndex: 0,
+    answer: "Eine Instance ist eine Kopie, die Änderungen der Haupt-Component erbt",
+    note: "Änderst du die Main Component, aktualisieren sich alle Instances mit – außer bei bewussten Overrides.",
+  },
+  {
+    id: "m0-1000",
+    moduleId: 0,
+    points: 1000,
+    type: "mc",
+    prompt:
+      "Ein Team misst in einem Test, wie lange Nutzer:innen für eine Aufgabe brauchen und wie oft sie scheitern. Um welche Art von Research handelt es sich?",
+    options: [
+      "Quantitativ & verhaltensbasiert (was Nutzer tun)",
+      "Qualitativ & attitudinal (was Nutzer sagen)",
+      "Ein reiner Marketing-A/B-Test",
+      "Desk-Research ganz ohne Nutzer",
+    ],
+    correctIndex: 0,
+    answer: "Quantitativ & verhaltensbasiert (was Nutzer tun)",
+    note: "Messbare Zahlen (Zeit, Fehlerrate) = quantitativ; beobachtetes Handeln = verhaltensbasiert – nicht das, was in Interviews gesagt wird.",
+  },
+
+  // ══════════════════════════════ MODUL 1 · HTML · CSS · JS ══════════════════════════════
+  {
+    id: "m1-100",
+    moduleId: 1,
+    points: 100,
+    type: "mc",
+    prompt: "Wofür steht „HTML“?",
+    options: [
+      "HyperText Markup Language",
+      "High Tech Modern Language",
+      "HyperText Machine Language",
+      "Home Tool Markup Language",
+    ],
+    correctIndex: 0,
+    answer: "HyperText Markup Language",
+    note: "„Markup“ = Auszeichnungssprache: HTML beschreibt Struktur, nicht Logik.",
+  },
+  {
+    id: "m1-200",
+    moduleId: 1,
+    points: 200,
+    type: "mc",
+    prompt: "Welches Element ist semantisch korrekt für den Hauptnavigationsbereich einer Seite?",
+    options: ['<div class="navigation">', "<menu>", "<section>", "<nav>"],
+    correctIndex: 3,
+    answer: "<nav>",
+    note: "Semantische Tags wie <nav> helfen Screenreadern und Suchmaschinen, die Seite zu verstehen.",
+  },
+  {
+    id: "m1-300",
+    moduleId: 1,
+    points: 300,
+    type: "mc",
+    prompt: "Wie ist das CSS-Box-Modell von innen nach außen aufgebaut?",
+    options: [
+      "margin → border → padding → content",
+      "content → border → padding → margin",
+      "padding → content → margin → border",
+      "content → padding → border → margin",
+    ],
+    correctIndex: 3,
+    answer: "content → padding → border → margin",
+    note: "Padding ist der Innenabstand, margin der Außenabstand – dazwischen sitzt der Rahmen.",
+  },
+  {
+    id: "m1-400",
+    moduleId: 1,
+    points: 400,
+    type: "open",
+    prompt:
+      "Mit welcher CSS-Deklaration (Eigenschaft + Wert) macht man ein Element zu einem Flex-Container?",
+    answer: "display: flex;",
+    note: "Erst danach wirken justify-content, align-items & Co. auf die direkten Kind-Elemente.",
+  },
+  {
+    id: "m1-500",
+    moduleId: 1,
+    points: 500,
+    type: "mc",
+    prompt: "Was gibt der Ausdruck `typeof null` in JavaScript zurück?",
+    options: ['"null"', '"object"', '"undefined"', "Es wird ein Fehler geworfen"],
+    correctIndex: 1,
+    answer: '"object"',
+    note: "Ein berühmter Alt-Bug in JavaScript, der aus Kompatibilitätsgründen bis heute erhalten bleibt.",
+  },
+  {
+    id: "m1-600",
+    moduleId: 1,
+    points: 600,
+    type: "mc",
+    prompt: "Welche Array-Methode liefert ein NEUES Array mit allen Elementen, die eine Bedingung erfüllen?",
+    options: ["forEach()", "map()", "filter()", "reduce()"],
+    correctIndex: 2,
+    answer: "filter()",
+    note: "map() transformiert (gleiche Länge), filter() wählt aus (evtl. kürzer), forEach() gibt nichts zurück.",
+  },
+  {
+    id: "m1-700",
+    moduleId: 1,
+    points: 700,
+    type: "open",
+    prompt:
+      "Wie nennt man das Konzept, bei dem eine innere Funktion auf Variablen ihrer äußeren Funktion zugreift – auch nachdem diese bereits beendet ist?",
+    answer: "Closure (Funktionsabschluss)",
+    note: "Die innere Funktion „merkt“ sich den Gültigkeitsbereich, in dem sie erzeugt wurde.",
+  },
+  {
+    id: "m1-800",
+    moduleId: 1,
+    points: 800,
+    type: "mc",
+    prompt: "Was gibt eine `async`-Funktion IMMER zurück – unabhängig vom `return`-Wert?",
+    options: ["Den Wert direkt", "Ein Promise", "Immer undefined", "Einen Callback"],
+    correctIndex: 1,
+    answer: "Ein Promise",
+    note: "Deshalb lässt sich das Ergebnis mit await oder .then() abholen.",
+  },
+  {
+    id: "m1-900",
+    moduleId: 1,
+    points: 900,
+    type: "mc",
+    prompt: "Was ergibt dieser Ausdruck?\n[1, 2, 3].map(n => n * 2).filter(n => n > 2)",
+    options: ["[2, 4, 6]", "[1, 2, 3]", "[4, 6]", "[2, 4]"],
+    correctIndex: 2,
+    answer: "[4, 6]",
+    note: "Erst verdoppeln → [2, 4, 6], dann nur Werte größer 2 behalten → [4, 6].",
+  },
+  {
+    id: "m1-1000",
+    moduleId: 1,
+    points: 1000,
+    type: "mc",
+    prompt:
+      "Was loggt dieser Code?\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+    options: ["0 1 2", "0 0 0", "3 3 3", "undefined ×3"],
+    correctIndex: 2,
+    answer: "3 3 3",
+    note: "var ist funktions- statt blockweise gebunden: alle Callbacks teilen sich dasselbe i, das am Ende 3 ist. Mit let käme 0 1 2 heraus.",
+  },
+
+  // ══════════════════════ MODUL 2 · REACT · TS · APIs · BaaS ══════════════════════
+  {
+    id: "m2-100",
+    moduleId: 2,
+    points: 100,
+    type: "mc",
+    prompt: "Welcher Hook verwaltet lokalen Zustand in einer Funktionskomponente?",
+    options: ["useEffect", "useState", "useContext", "useRef"],
+    correctIndex: 1,
+    answer: "useState",
+    note: "useState gibt ein Paar zurück: den aktuellen Wert und eine Setter-Funktion.",
+  },
+  {
+    id: "m2-200",
+    moduleId: 2,
+    points: 200,
+    type: "mc",
+    prompt: "Was sind „Props“ in React?",
+    options: [
+      "Der interne, veränderbare Zustand einer Komponente",
+      "Eine Tailwind-Utility-Klasse",
+      "Eine Firebase-Konfiguration",
+      "Daten, die von einer Eltern- an eine Kindkomponente übergeben werden",
+    ],
+    correctIndex: 3,
+    answer: "Daten, die von einer Eltern- an eine Kindkomponente übergeben werden",
+    note: "Props fließen von oben nach unten und sind aus Sicht des Kindes schreibgeschützt.",
+  },
+  {
+    id: "m2-300",
+    moduleId: 2,
+    points: 300,
+    type: "mc",
+    prompt: "Wann läuft der Effekt in `useEffect(() => { … }, [])` (leeres Dependency-Array)?",
+    options: [
+      "Bei jedem einzelnen Render",
+      "Nie",
+      "Nur wenn sich Props ändern",
+      "Genau einmal – nach dem ersten Render",
+    ],
+    correctIndex: 3,
+    answer: "Genau einmal – nach dem ersten Render",
+    note: "Ideal für einmalige Aktionen wie ein initiales Daten-Fetch.",
+  },
+  {
+    id: "m2-400",
+    moduleId: 2,
+    points: 400,
+    type: "open",
+    prompt:
+      "Welches TypeScript-Schlüsselwort definiert die „Form“ eines Objekts, z. B. für Komponenten-Props? (ein Wort)",
+    answer: "interface (alternativ: type)",
+    note: "interface lässt sich erweitern/mergen, type ist flexibler bei Unions – beide sind hier gültig.",
+  },
+  {
+    id: "m2-500",
+    moduleId: 2,
+    points: 500,
+    type: "mc",
+    prompt: "Was bewirkt die Tailwind-Klasse `md:flex`?",
+    options: [
+      "Immer display:flex, unabhängig von der Bildschirmbreite",
+      "display:flex ab dem md-Breakpoint aufwärts",
+      "display:flex nur unterhalb von md",
+      "Sie erzeugt eine mittelgroße Flexbox",
+    ],
+    correctIndex: 1,
+    answer: "display:flex ab dem md-Breakpoint aufwärts",
+    note: "Tailwind ist mobile-first: Prefixe wie md: greifen ab der genannten Breite und darüber.",
+  },
+  {
+    id: "m2-600",
+    moduleId: 2,
+    points: 600,
+    type: "mc",
+    prompt: "Was ist eine „Custom Hook“?",
+    options: [
+      "Eine eigene Funktion, deren Name mit „use“ beginnt und Hooks bündelt",
+      "Eine eingebaute React-Funktion wie useState",
+      "Eine spezielle CSS-Utility-Klasse",
+      "Ein besonderes HTML-Tag",
+    ],
+    correctIndex: 0,
+    answer: "Eine eigene Funktion, deren Name mit „use“ beginnt und Hooks bündelt",
+    note: "So kapselt und teilt man Logik (z. B. useLocalStorage) zwischen Komponenten.",
+  },
+  {
+    id: "m2-700",
+    moduleId: 2,
+    points: 700,
+    type: "mc",
+    prompt: "Warum braucht eine mit `.map()` erzeugte Liste in React einen eindeutigen `key`?",
+    options: [
+      "Damit React Elemente eindeutig zuordnen und effizient aktualisieren kann",
+      "Damit die Liste automatisch sortiert wird",
+      "Weil TypeScript es zwingend verlangt",
+      "Ausschließlich fürs CSS-Styling",
+    ],
+    correctIndex: 0,
+    answer: "Damit React Elemente eindeutig zuordnen und effizient aktualisieren kann",
+    note: "Ohne stabile keys ordnet React Änderungen evtl. falsch zu – der Array-Index als key ist bei sortier-/löschbaren Listen riskant.",
+  },
+  {
+    id: "m2-800",
+    moduleId: 2,
+    points: 800,
+    type: "mc",
+    prompt: "Wie sind Daten in Firebase Firestore grundsätzlich organisiert?",
+    options: [
+      "In Collections, die Documents enthalten",
+      "In Tabellen mit festen Zeilen & Spalten",
+      "Als eine einzige große JSON-Datei",
+      "In Ordnern auf der Festplatte",
+    ],
+    correctIndex: 0,
+    answer: "In Collections, die Documents enthalten",
+    note: "Firestore ist eine NoSQL-Dokumentendatenbank: Collections → Documents → Felder (auch verschachtelt).",
+  },
+  {
+    id: "m2-900",
+    moduleId: 2,
+    points: 900,
+    type: "mc",
+    prompt:
+      "Warum sollte man React-State nie direkt mutieren (z. B. `state.push(x)`), sondern eine neue Kopie erzeugen?",
+    options: [
+      "Direkte Mutation wirft immer sofort einen Fehler",
+      "push() ist in JavaScript nicht erlaubt",
+      "React erkennt Änderungen per Referenzvergleich – sonst rendert es evtl. nicht neu",
+      "Kopien sind grundsätzlich schneller",
+    ],
+    correctIndex: 2,
+    answer: "React erkennt Änderungen per Referenzvergleich – sonst rendert es evtl. nicht neu",
+    note: "Gleiche Referenz bedeutet für React „keine Änderung“. Deshalb: neues Array/Objekt erzeugen ([...arr, x]).",
+  },
+  {
+    id: "m2-1000",
+    moduleId: 2,
+    points: 1000,
+    type: "mc",
+    prompt: "Bei tokenbasierter Authentifizierung (z. B. mit JWT): Wo „lebt“ der Sitzungszustand typischerweise?",
+    options: [
+      "Der Server hält für jeden Login eine Session im Arbeitsspeicher",
+      "Ausschließlich in einem leeren Cookie ohne Inhalt",
+      "In der package.json",
+      "Der Token selbst trägt die Infos – der Server bleibt zustandslos (stateless)",
+    ],
+    correctIndex: 3,
+    answer: "Der Token selbst trägt die Infos – der Server bleibt zustandslos (stateless)",
+    note: "Klassische Server-Sessions sind stateful; JWT verlagert den (signierten) Zustand zum Client → der Server muss nichts merken.",
+  },
+
+  // ══════════════════ MODUL 3 · BACKEND · SQL · PRISMA ══════════════════
+  {
+    id: "m3-100",
+    moduleId: 3,
+    points: 100,
+    type: "mc",
+    prompt: "Mit welchem Terminal-Befehl wechselt man in ein anderes Verzeichnis?",
+    options: ["ls", "pwd", "mkdir", "cd"],
+    correctIndex: 3,
+    answer: "cd",
+    note: "cd = change directory. ls listet, pwd zeigt den Pfad, mkdir legt Ordner an.",
+  },
+  {
+    id: "m3-200",
+    moduleId: 3,
+    points: 200,
+    type: "mc",
+    prompt: "Was macht der Befehl `pwd`?",
+    options: [
+      "Er listet alle Dateien auf",
+      "Er zeigt das Passwort an",
+      "Er zeigt den aktuellen Verzeichnispfad an",
+      "Er beendet laufende Prozesse",
+    ],
+    correctIndex: 2,
+    answer: "Er zeigt den aktuellen Verzeichnispfad an",
+    note: "pwd = print working directory (nicht „password“!).",
+  },
+  {
+    id: "m3-300",
+    moduleId: 3,
+    points: 300,
+    type: "mc",
+    prompt: "Mit welchem SQL-Statement liest man Daten aus einer Tabelle?",
+    options: ["INSERT", "SELECT", "UPDATE", "DROP"],
+    correctIndex: 1,
+    answer: "SELECT",
+    note: "INSERT fügt ein, UPDATE ändert, DROP löscht die Tabelle komplett.",
+  },
+  {
+    id: "m3-400",
+    moduleId: 3,
+    points: 400,
+    type: "mc",
+    prompt: "Was sind Komponenten im Next.js App Router standardmäßig?",
+    options: ["Client Components", "Server Components", "Static Components", "Es gibt keinen Standard"],
+    correctIndex: 1,
+    answer: "Server Components",
+    note: 'Für Interaktivität (State, Events) markiert man eine Datei oben mit "use client".',
+  },
+  {
+    id: "m3-500",
+    moduleId: 3,
+    points: 500,
+    type: "mc",
+    prompt: "Wozu dient ein „Salt“ beim Passwort-Hashing?",
+    options: [
+      "Das Passwort wird dadurch kürzer",
+      "Man kann das Passwort damit wieder entschlüsseln",
+      "Gleiche Passwörter ergeben unterschiedliche Hashes – Rainbow-Tables werden nutzlos",
+      "Die gesamte Datenbank wird verschlüsselt",
+    ],
+    correctIndex: 2,
+    answer: "Gleiche Passwörter ergeben unterschiedliche Hashes – Rainbow-Tables werden nutzlos",
+    note: "Hashing ist eine Einbahnstraße – „entschlüsseln“ geht nicht. Der zufällige Salt macht identische Passwörter unterscheidbar.",
+  },
+  {
+    id: "m3-600",
+    moduleId: 3,
+    points: 600,
+    type: "mc",
+    prompt: "Was liefert ein `INNER JOIN` zwischen zwei Tabellen?",
+    options: [
+      "Alle Zeilen beider Tabellen, auch ohne Treffer",
+      "Nur Zeilen mit übereinstimmenden Werten in beiden Tabellen",
+      "Er löscht nicht passende Zeilen",
+      "Er verschmilzt beide Tabellen dauerhaft zu einer",
+    ],
+    correctIndex: 1,
+    answer: "Nur Zeilen mit übereinstimmenden Werten in beiden Tabellen",
+    note: "Nur die Schnittmenge. Willst du auch partnerlose Zeilen, brauchst du LEFT/RIGHT/FULL JOIN.",
+  },
+  {
+    id: "m3-700",
+    moduleId: 3,
+    points: 700,
+    type: "mc",
+    prompt: "Was ist eine „Migration“ in Prisma?",
+    options: [
+      "Eine versionierte Änderung des Datenbankschemas",
+      "Der Umzug der Datenbank auf einen neuen Server",
+      "Das Kopieren von Daten zwischen zwei Tabellen",
+      "Ein reines Backup der Datenbank",
+    ],
+    correctIndex: 0,
+    answer: "Eine versionierte Änderung des Datenbankschemas",
+    note: "„Migration“ ist hier ein falscher Freund: gemeint sind Schema-Änderungen (Tabellen/Spalten), nicht ein Umzug.",
+  },
+  {
+    id: "m3-800",
+    moduleId: 3,
+    points: 800,
+    type: "mc",
+    prompt: "Was ist „Middleware“ in Express?",
+    options: [
+      "Eine Datenbank zwischen Client & Server",
+      "Eine mittelgroße Server-Hardware",
+      "Eine Funktion mit Zugriff auf req, res und next(), die zwischen Anfrage und Antwort läuft",
+      "Ein Frontend-Framework",
+    ],
+    correctIndex: 2,
+    answer: "Eine Funktion mit Zugriff auf req, res und next(), die zwischen Anfrage und Antwort läuft",
+    note: "Typische Einsätze: Logging, Authentifizierung, Body-Parsing. next() reicht an die nächste Middleware weiter.",
+  },
+  {
+    id: "m3-900",
+    moduleId: 3,
+    points: 900,
+    type: "mc",
+    prompt: "Was ist das Hauptziel der Datenbank-Normalisierung?",
+    options: [
+      "Mehr Tempo durch bewusst kopierte (redundante) Daten",
+      "Redundanz vermeiden und Datenanomalien verhindern",
+      "Alle Tabellen zu einer einzigen zusammenfassen",
+      "Passwörter verschlüsseln",
+    ],
+    correctIndex: 1,
+    answer: "Redundanz vermeiden und Datenanomalien verhindern",
+    note: "Das bewusste Kopieren von Daten fürs Tempo ist das Gegenteil: Denormalisierung.",
+  },
+  {
+    id: "m3-1000",
+    moduleId: 3,
+    points: 1000,
+    type: "mc",
+    prompt:
+      "Beim Gruppieren mit `GROUP BY`: Welche Klausel filtert die Ergebnisse NACH der Aggregation (z. B. „nur Gruppen mit COUNT(*) > 5“)?",
+    options: ["WHERE", "ORDER BY", "HAVING", "LIMIT"],
+    correctIndex: 2,
+    answer: "HAVING",
+    note: "WHERE filtert einzelne Zeilen VOR der Gruppierung, HAVING filtert die entstandenen Gruppen DANACH.",
+  },
+];
+
+/**
+ * Kleine Hilfsfunktion: findet die Frage zu einem Modul + Punktwert.
+ * Wird vom Spielbrett genutzt, um beim Klick auf ein Feld die Frage zu holen.
+ */
+export function getQuestion(moduleId: number, points: number): Question | undefined {
+  return QUESTIONS.find((q) => q.moduleId === moduleId && q.points === points);
+}
